@@ -1,0 +1,34 @@
+name: Kantor AI Publish Queue
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "ID tugas yang di-approve"
+        required: true
+        default: "JOB-101"
+      platform:
+        description: "youtube | tiktok | both"
+        required: true
+        default: "both"
+  schedule:
+    - cron: "0 12 * * *" # Contoh cek jadwal harian (UTC)
+
+jobs:
+  prepare-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Validasi antrean & payload
+        env:
+          JOB_ID: ${{ github.event.inputs.job_id || 'SCHEDULED' }}
+          PLATFORM: ${{ github.event.inputs.platform || 'both' }}
+        run: |
+          echo "Memproses JOB_ID=$JOB_ID untuk PLATFORM=$PLATFORM"
+          if [ -z "${{ secrets.YOUTUBE_CLIENT_ID }}" ] && [ -z "${{ secrets.TIKTOK_ACCESS_TOKEN }}" ]; then
+            echo "STATUS=FALLBACK_MANUAL: Secret API belum diisi. Siapkan paket manual dari dashboard."
+          else
+            echo "Secret terdeteksi. Siap dihubungkan ke skrip upload API resmi."
+          fi
