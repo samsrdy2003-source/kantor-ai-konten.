@@ -1,0 +1,32 @@
+[
+  {
+    "id": "JOB-1285",
+    "title": "Kebiasaan Pagi yang Bikin Badan Cepat Capek (Sering Dianggap Sepele)",
+    "platform": "YouTube Shorts + TikTok",
+    "schedule": "2026-12-27T15:20",
+    "accountLabel": "Akun manual belum diisi",
+    "script": "Hook (0-3s): Sering bangun tidur malah langsung lemas? Mungkin ini 3 penyebabnya.\nIsi (3-30s):\n1. Langsung minum kopi sebelum air putih saat bangun.\n2. Scroll HP 20 menit pertama setelah melek bikin otak cepat jenuh.\n3. Melewatkan sarapan protein ringan atau kurang kena cahaya matahari pagi.\nCTA: Simpan video ini buat cek kebiasaanmu besok pagi!\nCaption: Kebiasaan pagi sederhana biar energi lebih stabil seharian. #tipssehat #polahidupsehat #shorts #tiktokindonesia",
+    "status": "APPROVED",
+    "pipeline": [
+      "Riset: OK",
+      "Naskah: Ready",
+      "VO: Pending",
+      "Upload: Menunggu"
+    ]
+  },
+  {
+    "id": "JOB-101",
+    "title": "Kenapa Hook 3 Detik Pertama Menentukan Views",
+    "platform": "YouTube Shorts + TikTok",
+    "schedule": "2026-12-28T19:00",
+    "accountLabel": "Akun belum terhubung",
+    "script": "Hook: Kenapa Hook 3 Detik Pertama Menentukan Views?\nIsi: 1) Buka dengan hasil/angka. 2) Potong basa-basi. 3) Tutup dengan CTA simpan.\nCaption: #shorts #tiktokindonesia #edukasi",
+    "status": "APPROVED",
+    "pipeline": [
+      "Riset: OK",
+      "Naskah: OK",
+      "VO: Draft",
+      "FFmpeg: Menunggu"
+    ]
+  }
+]
