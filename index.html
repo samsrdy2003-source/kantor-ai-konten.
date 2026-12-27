@@ -141,9 +141,10 @@
         <textarea id="script" placeholder="Tulis poin utama naskah atau catatan untuk VO & subtitle..."></textarea>
       </div>
       <div class="row">
+        <button class="secondary" onclick="generateDraft()">Auto-Draft Naskah & Caption</button>
         <button onclick="addItem()">+ Masukkan ke Antrean Agen</button>
       </div>
-      <div class="note">Catatan: Jangan pernah menaruh PAT GitHub atau token API di kode HTML ini. Trigger otomatis memakai GitHub Actions di langkah berikutnya.</div>
+      <div class="note">Catatan: Jangan menaruh token API atau PAT di HTML. Trigger otomatis tetap lewat GitHub Actions.</div>
     </section>
 
     <section class="panel">
@@ -161,7 +162,7 @@
         platform: "YouTube Shorts + TikTok",
         schedule: "2026-12-28T19:00",
         accountLabel: "Akun belum terhubung",
-        script: "Buka dengan angka spesifik, tampilkan hasil dulu, lalu jelaskan langkahnya dalam 3 kalimat.",
+        script: "Hook: Kenapa Hook 3 Detik Pertama Menentukan Views?\nIsi: 1) Buka dengan hasil/angka. 2) Potong basa-basi. 3) Tutup dengan CTA simpan.\nCaption: #shorts #tiktokindonesia #edukasi",
         status: "PENDING_APPROVAL",
         pipeline: ["Riset: OK", "Naskah: OK", "VO: Draft", "FFmpeg: Menunggu"]
       }
@@ -183,6 +184,26 @@
     function saveItems() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
       render();
+    }
+
+    function generateDraft() {
+      const titleEl = document.getElementById("title");
+      const scriptEl = document.getElementById("script");
+      const platform = document.getElementById("platform").value;
+      const baseTitle = titleEl.value.trim() || "Cara Mulai Konten Singkat Tanpa Ribet";
+      if (!titleEl.value.trim()) titleEl.value = baseTitle;
+
+      const tags = platform.includes("TikTok")
+        ? "#tiktokindonesia #fyp #kontenkreator"
+        : "#shorts #youtubeshorts #edukasi";
+
+      scriptEl.value =
+`Hook (0-3s): ${baseTitle} — jangan skip bagian ke-2!
+Isi (3-35s):
+1. Masalah utama yang sering bikin penonton geser.
+2. Langkah praktis yang bisa langsung dicoba hari ini.
+3. Kesimpulan singkat + ajakan simpan/komentar.
+Caption: ${baseTitle} ${tags}`;
     }
 
     function addItem() {
