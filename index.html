@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kantor AI — Antrean TikTok & YouTube</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --card: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { margin: 0; font-size: 1.05rem; }
+    .sub { color: var(--muted); font-size: 0.82rem; }
+    main { max-width: 960px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .grid-2 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.92rem;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: #062033;
+    }
+    button.secondary { background: #334155; color: var(--text); }
+    button.ok { background: var(--ok); color: #052e16; }
+    button.warn { background: var(--warn); color: #2a1800; }
+    button.bad { background: var(--bad); color: #fff; }
+    .cards { display: grid; gap: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: #334155;
+    }
+    .badge.APPROVED { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .badge.REJECTED { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .badge.FALLBACK_MANUAL { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .meta { color: var(--muted); font-size: 0.82rem; margin: 6px 0; }
+    .pipeline { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .step { font-size: 0.76rem; padding: 3px 7px; border-radius: 6px; background: #0f172a; border: 1px solid var(--border); }
+    .note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Kantor Karyawan AI</h1>
+      <div class="sub">Mode manual-first • Tanpa auto-register akun • Simpan lokal</div>
+    </div>
+    <div class="row" style="margin:0">
+      <button class="secondary" onclick="exportJson()">Export JSON</button>
+      <button class="warn" onclick="resetDemo()">Reset Contoh</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2 style="margin:0 0 10px;font-size:0.98rem;">Tambah Tugas Konten Baru</h2>
+      <div class="grid-2">
+        <div>
+          <label for="title">Judul / Hook</label>
+          <input id="title" placeholder="Contoh: 3 Kesalahan Pemula Bikin Konten" />
+        </div>
+        <div>
+          <label for="platform">Target Platform</label>
+          <select id="platform">
+            <option value="YouTube Shorts + TikTok">YouTube Shorts + TikTok</option>
+            <option value="YouTube Shorts">YouTube Shorts</option>
+            <option value="TikTok">TikTok</option>
+          </select>
+        </div>
+        <div>
+          <label for="schedule">Jadwal Tayang (WIB)</label>
+          <input id="schedule" type="datetime-local" />
+        </div>
+        <div>
+          <label for="accountLabel">Akun Manual (sudah login)</label>
+          <input id="accountLabel" placeholder="Contoh: @akun_yt_utama / @tiktok_id" />
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <label for="script">Naskah Singkat / Prompt Agen</label>
+        <textarea id="script" placeholder="Tulis poin utama naskah atau catatan untuk VO & subtitle..."></textarea>
+      </div>
+      <div class="row">
+        <button onclick="addItem()">+ Masukkan ke Antrean Agen</button>
+      </div>
+      <div class="note">Catatan: Jangan pernah menaruh PAT GitHub atau token API di kode HTML ini. Trigger otomatis memakai GitHub Actions di langkah berikutnya.</div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin:0 0 10px;font-size:0.98rem;">Antrean Persetujuan (<span id="count">0</span>)</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "kantor_ai_queue_v1";
+    const seedItems = [
+      {
+        id: "JOB-101",
+        title: "Kenapa Hook 3 Detik Pertama Menentukan Views",
+        platform: "YouTube Shorts + TikTok",
+        schedule: "2026-12-28T19:00",
+        accountLabel: "Akun belum terhubung",
+        script: "Buka dengan angka spesifik, tampilkan hasil dulu, lalu jelaskan langkahnya dalam 3 kalimat.",
+        status: "PENDING_APPROVAL",
+        pipeline: ["Riset: OK", "Naskah: OK", "VO: Draft", "FFmpeg: Menunggu"]
+      }
+    ];
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...seedItems];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...seedItems];
+      } catch {
+        return [...seedItems];
+      }
+    }
+
+    let items = loadItems();
+
+    function saveItems() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      render();
+    }
+
+    function addItem() {
+      const title = document.getElementById("title").value.trim();
+      const platform = document.getElementById("platform").value;
+      const schedule = document.getElementById("schedule").value || "Belum dijadwalkan";
+      const accountLabel = document.getElementById("accountLabel").value.trim() || "Akun manual belum diisi";
+      const script = document.getElementById("script").value.trim() || "Draf kosong — isi naskah sebelum approve.";
+      if (!title) return alert("Isi judul/hook dulu.");
+
+      items.unshift({
+        id: "JOB-" + Date.now().toString().slice(-4),
+        title,
+        platform,
+        schedule,
+        accountLabel,
+        script,
+        status: "PENDING_APPROVAL",
+        pipeline: ["Riset: OK", "Naskah: Ready", "VO: Pending", "Upload: Menunggu"]
+      });
+      document.getElementById("title").value = "";
+      document.getElementById("script").value = "";
+      saveItems();
+    }
+
+    function setStatus(id, status) {
+      items = items.map(it => it.id === id ? { ...it, status } : it);
+      saveItems();
+    }
+
+    function copyPackage(id) {
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+      const text = `ID: ${it.id}\nJudul: ${it.title}\nPlatform: ${it.platform}\nJadwal: ${it.schedule}\nAkun: ${it.accountLabel}\nStatus: ${it.status}\nNaskah:\n${it.script}`;
+      navigator.clipboard?.writeText(text);
+      alert("Paket draf disalin ke clipboard.");
+    }
+
+    function removeItem(id) {
+      items = items.filter(it => it.id !== id);
+      saveItems();
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "antrean-kantor-ai.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetDemo() {
+      items = [...seedItems];
+      saveItems();
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function render() {
+      document.getElementById("count").textContent = items.length;
+      const root = document.getElementById("cards");
+      if (!items.length) {
+        root.innerHTML = '<div class="sub">Belum ada tugas di antrean.</div>';
+        return;
+      }
+      root.innerHTML = items.map(it => `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <strong>${esc(it.title)}</strong>
+              <div class="meta">${esc(it.id)} • ${esc(it.platform)} • Jadwal: ${esc(it.schedule)} • ${esc(it.accountLabel)}</div>
+            </div>
+            <span class="badge ${esc(it.status)}">${esc(it.status)}</span>
+          </div>
+          <div class="pipeline">${it.pipeline.map(p => `<span class="step">${esc(p)}</span>`).join("")}</div>
+          <div style="white-space:pre-wrap;font-size:0.9rem;">${esc(it.script)}</div>
+          <div class="row">
+            <button class="ok" onclick="setStatus('${it.id}','APPROVED')">Approve</button>
+            <button class="warn" onclick="setStatus('${it.id}','FALLBACK_MANUAL')">Fallback Manual</button>
+            <button class="bad" onclick="setStatus('${it.id}','REJECTED')">Reject</button>
+            <button class="secondary" onclick="copyPackage('${it.id}')">Salin Paket</button>
+            <button class="secondary" onclick="removeItem('${it.id}')">Hapus</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    render();
+  </script>
+</body>
+</html>
